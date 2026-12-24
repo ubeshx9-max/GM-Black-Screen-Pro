@@ -23,7 +23,10 @@ jobs:
         run: |
           unzip -q ugg.zip -d project
           cd project
-          chmod +x gradlew
+          GRADLEW=$(find . -name gradlew -type f | head -n 1)
+          if [ -z "$GRADLEW" ]; then echo "gradlew not found"; exit 1; fi
+          chmod +x "$GRADLEW"
+          cd "$(dirname "$GRADLEW")"
           ./gradlew assembleDebug
 
       - name: Upload APK
@@ -31,4 +34,5 @@ jobs:
         with:
           name: GM-Black-Screen-Pro-APK
           path: project/**/build/outputs/apk/debug/*.apk
+          
           
